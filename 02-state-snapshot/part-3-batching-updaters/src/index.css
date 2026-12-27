@@ -1,0 +1,37 @@
+:root {
+  font: 20px/1.4 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2330;
+  background: #ffffff;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 34px;
+}
+
+p {
+  margin: 0 0 14px;
+  font-size: 26px;
+}
+
+button {
+  font: inherit;
+  font-size: 18px;
+  padding: 4px 14px;
+  margin: 0 8px 0 0;
+  border: 1px solid #b9bfcc;
+  border-radius: 8px;
+  background: #f3f5f9;
+  cursor: pointer;
+}
