@@ -13,9 +13,6 @@ function ShoppingList() {
     { id: 'bread', name: 'Bread' },
   ])
   const [text, setText] = useState('')
-  const [selectedId, setSelectedId] = useState('rice')
-  const selected =
-    items.find((i) => i.id === selectedId) ?? items[0]
 
   function handleAdd() {
     const item = { id: crypto.randomUUID(), name: text }
@@ -34,44 +31,26 @@ function ShoppingList() {
         <button onClick={handleAdd}>Add to top</button>
       </div>
       <ul>
-        {items.map((item, index) => (
-          <Item
-            key={index}
-            item={item}
-            onSelect={() => setSelectedId(item.id)}
-          />
+        {items.map((item) => (
+          <Item item={item} />
         ))}
       </ul>
-      <ShopPanel item={selected} />
     </main>
   )
 }
 
-type ItemProps = { item: Food; onSelect: () => void }
+type ItemProps = { item: Food }
 
-function Item({ item, onSelect }: ItemProps) {
+function Item({ item }: ItemProps) {
   const [amount, setAmount] = useState('')
   return (
     <li>
-      <button onClick={onSelect}>{item.name}</button>
+      <span>{item.name}</span>
       <input
         placeholder="Amount"
         value={amount}
         onChange={(e) => setAmount(e.target.value)}
       />
     </li>
-  )
-}
-
-function ShopPanel({ item }: { item: Food }) {
-  const [where, setWhere] = useState('')
-  return (
-    <section>
-      <span>Where to buy {item.name}?</span>
-      <input
-        value={where}
-        onChange={(e) => setWhere(e.target.value)}
-      />
-    </section>
   )
 }
