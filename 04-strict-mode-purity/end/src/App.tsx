@@ -9,7 +9,7 @@ export default function App() {
 function GuestList() {
   const [guests, setGuests] = useState<Guest[]>([
     { id: 'asha', name: 'Asha' },
-    { id: 'ravi', name: 'Ravi' },
+    { id: 'rohan', name: 'Rohan' },
     { id: 'meera', name: 'Meera' },
   ])
   const [text, setText] = useState('')
